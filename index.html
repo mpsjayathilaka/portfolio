@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prasanna Jayathilaka — Broadcast &amp; Commercial Video Editor</title>
-  <meta name="description" content="Portfolio of Prasanna Jayathilaka (MPS Jayathilaka) — Broadcast News Video Editor (MAN TV News Australia), Commercial & Social Media Reels Editor, Colorist, and Documentary Filmmaker.">
+  <title>Prasanna Jayathilaka — Video Editor, Documentary Filmmaker &amp; Colorist</title>
+  <meta name="description" content="Portfolio of Prasanna Jayathilaka (MPS Jayathilaka) — Broadcast News Video Editor (MAN TV News Australia), Documentary Filmmaker (Plastic Tide), Commercial & Social Media Reels Editor, and Colorist.">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,6 +13,18 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <!-- Minimal Timecode Sequence Preloader -->
+  <div class="preloader" id="preloader" aria-live="polite">
+    <div class="loader-label"><span class="rec-dot"></span> INGESTING TIMELINE SEQUENCE</div>
+    <div class="loader-pct" id="loader-pct">0%</div>
+    <div class="loader-bar-track"><div class="loader-bar-fill" id="loader-bar-fill"></div></div>
+    <div class="loader-frames" id="loader-frames">FRAME 000 / 144</div>
+  </div>
+
+  <!-- Full-Screen Scroll-Scrubbed HTML5 Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div class="canvas-vignette" aria-hidden="true"></div>
+
   <!-- Workspace Header -->
   <header class="site-header">
     <div class="container nav-inner">
@@ -20,157 +32,87 @@
         <span class="brand-mark">MPS</span>
         <span>
           <span class="brand-name">Prasanna Jayathilaka</span>
-          <span class="brand-sub">NLE Studio // Video Editor</span>
+          <span class="brand-sub">Video Editor // Colorist</span>
         </span>
       </a>
       <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">
         <i class="fa-solid fa-bars"></i>
       </button>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a href="#broadcast" class="active">Broadcast &amp; Docs</a>
+        <a href="#viewport" class="active">Viewport</a>
+        <a href="#broadcast">Broadcast &amp; Docs</a>
         <a href="#reels">Social Reels</a>
         <a href="#workflow">The Cut</a>
         <a href="about.html">About Me</a>
-        <a class="nav-cta" href="https://wa.me/94763731217" target="_blank" rel="noopener">Book Edit</a>
+        <a class="nav-cta" href="https://wa.me/94763731217" target="_blank" rel="noopener">Hire Me</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <!-- HERO: Active NLE Program Monitor -->
-    <section class="hero-section">
+    <!-- [01] HERO: PROGRAM MONITOR VIEWPORT -->
+    <section id="viewport" class="hero-viewport">
       <div class="container">
-        <div class="viewport-frame">
-          <div class="monitor-bar">
-            <div class="monitor-left">
+        <div class="viewfinder">
+          <span class="crop tl" aria-hidden="true"></span>
+          <span class="crop tr" aria-hidden="true"></span>
+          <span class="crop bl" aria-hidden="true"></span>
+          <span class="crop br" aria-hidden="true"></span>
+
+          <div class="hud-row">
+            <div class="hud-group">
               <span class="rec-pill"><span class="rec-dot"></span> REC</span>
               <span class="tc-live" id="live-tc">00:00:14:22</span>
               <span class="hud-chip">4K 60FPS</span>
-              <span class="hud-chip amber">REC 709</span>
+              <span class="hud-chip amber">REC.709</span>
             </div>
-            <div class="monitor-right">
+            <div class="hud-group">
               <span class="hud-chip">PRG: MASTER_CUT_2026</span>
-              <span class="hud-chip">AUDIO: -6 dB STEREO</span>
+              <span class="hud-chip hide-sm">SCROLL TO SCRUB TIMELINE</span>
             </div>
           </div>
 
-          <div class="monitor-stage">
-            <span class="crop tl" aria-hidden="true"></span>
-            <span class="crop tr" aria-hidden="true"></span>
-            <span class="crop bl" aria-hidden="true"></span>
-            <span class="crop br" aria-hidden="true"></span>
+          <div class="kicker">Broadcast News &bull; Documentary &bull; Commercial Reels</div>
+          <h1 class="hero-title">
+            Prasanna <span class="accent">Jayathilaka</span>
+            <span class="role-line">&mdash; Video Editor</span>
+          </h1>
+          <p class="hero-desc">
+            Video Editor, Documentary Filmmaker (<em>Plastic Tide</em>), and Colorist cutting broadcast news for <strong>MAN TV News (Australia)</strong>, commercial brand films, music videos, and high-retention social media reels for <strong>Aerial View Pvt. Ltd</strong> &amp; <strong>CG Shift Pvt. Ltd</strong>.
+          </p>
 
-            <div class="hero-grid">
-              <div>
-                <div class="kicker">Broadcast &bull; Commercial &bull; Documentary</div>
-                <h1 class="hero-title">
-                  <span class="line">Prasanna</span>
-                  <span class="line accent">Jayathilaka</span>
-                  <span class="line">&mdash; Video Editor</span>
-                </h1>
-                <p class="hero-desc">
-                  Broadcast News Editor for <strong>MAN TV News (Australia)</strong>, commercial &amp; music video editor, and documentary filmmaker (<em>Plastic Tide</em>). Precision pacing, sound design, and cinematic color grading built for high-retention storytelling.
-                </p>
-                <div class="hero-actions">
-                  <a class="btn-primary" href="#broadcast">
-                    <i class="fa-solid fa-play"></i> Explore Timeline
-                  </a>
-                  <a class="btn-secondary" href="https://wa.me/94763731217" target="_blank" rel="noopener">
-                    <i class="fa-brands fa-whatsapp"></i> Hire Me
-                  </a>
-                  <a class="btn-secondary" href="about.html">
-                    <i class="fa-regular fa-id-badge"></i> About Me
-                  </a>
-                </div>
-                <div class="nle-badges">
-                  <div class="nle-badge">
-                    <span class="nle-icon pr">Pr</span>
-                    <span>Premiere Pro</span>
-                  </div>
-                  <div class="nle-badge">
-                    <span class="nle-icon dr">DR</span>
-                    <span>DaVinci Resolve</span>
-                  </div>
-                  <div class="nle-badge">
-                    <span class="nle-icon au">Au</span>
-                    <span>Sound Design &amp; Mix</span>
-                  </div>
-                </div>
-              </div>
-
-              <aside class="specs-rack">
-                <div class="rack-header">
-                  <span>SEQUENCE METRICS</span>
-                  <span style="color:var(--cyan);">ONLINE // READY</span>
-                </div>
-                <div class="rack-stats">
-                  <div class="rack-box">
-                    <div class="rack-val red">18+</div>
-                    <div class="rack-lbl">Featured Cuts</div>
-                  </div>
-                  <div class="rack-box">
-                    <div class="rack-val cyan">MAN TV</div>
-                    <div class="rack-lbl">Australia News</div>
-                  </div>
-                  <div class="rack-box">
-                    <div class="rack-val amber">4K</div>
-                    <div class="rack-lbl">Color &amp; Master</div>
-                  </div>
-                  <div class="rack-box">
-                    <div class="rack-val">UoVT</div>
-                    <div class="rack-lbl">Film &amp; TV Tech</div>
-                  </div>
-                </div>
-                <div class="vu-wrap">
-                  <div class="vu-label">
-                    <span>MASTER L / R</span>
-                    <span>-12dB &nbsp; -6dB &nbsp; 0dB</span>
-                  </div>
-                  <div class="vu-bars" aria-hidden="true">
-                    <span class="vu-bar" style="animation-delay:0.0s"></span>
-                    <span class="vu-bar" style="animation-delay:0.15s"></span>
-                    <span class="vu-bar" style="animation-delay:0.3s"></span>
-                    <span class="vu-bar" style="animation-delay:0.08s"></span>
-                    <span class="vu-bar" style="animation-delay:0.25s"></span>
-                    <span class="vu-bar" style="animation-delay:0.42s"></span>
-                    <span class="vu-bar" style="animation-delay:0.18s"></span>
-                    <span class="vu-bar" style="animation-delay:0.35s"></span>
-                    <span class="vu-bar" style="animation-delay:0.05s"></span>
-                    <span class="vu-bar" style="animation-delay:0.28s"></span>
-                    <span class="vu-bar" style="animation-delay:0.45s"></span>
-                    <span class="vu-bar" style="animation-delay:0.12s"></span>
-                  </div>
-                </div>
-                <p class="credits-strip">
-                  Credits: <strong>MAN TV News (Australia)</strong> &bull; <strong>Aerial View Pvt Ltd</strong> &bull; <strong>CG Shift Pvt Ltd</strong> &bull; <strong>Plastic Tide (Doc)</strong>
-                </p>
-              </aside>
-            </div>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#broadcast">
+              <i class="fa-solid fa-play"></i> Explore Edits
+            </a>
+            <a class="btn-secondary" href="https://wa.me/94763731217" target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp"></i> Book an Edit
+            </a>
+            <a class="btn-secondary" href="about.html">
+              <i class="fa-regular fa-user"></i> About Me
+            </a>
           </div>
 
-          <div class="monitor-footer">
-            <span>FPS: 60.00 &bull; DROPPED FRAMES: 0</span>
-            <div class="transport-controls" aria-hidden="true">
-              <i class="fa-solid fa-backward-step"></i>
-              <i class="fa-solid fa-play play-active"></i>
-              <i class="fa-solid fa-forward-step"></i>
-            </div>
-            <span>COLOR SPACE: REC.709</span>
+          <div class="tool-pills">
+            <span class="tool-pill"><span class="nle-icon pr">Pr</span> Premiere Pro</span>
+            <span class="tool-pill"><span class="nle-icon dr">DR</span> DaVinci Resolve</span>
+            <span class="tool-pill"><span class="nle-icon ps">Ps</span> Photoshop</span>
+            <span class="tool-pill"><span class="nle-icon ai">Ai</span> Illustrator</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- [01] BROADCAST, DOCUMENTARY & COMMERCIAL CUTS -->
+    <!-- [02] SELECTED WORKS: BROADCAST, DOCUMENTARY & COMMERCIAL -->
     <section id="broadcast" class="section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="sec-tag"><span class="idx">[01]</span> Master Cuts</div>
+            <div class="sec-tag"><span class="idx">[02]</span> Selected Works</div>
             <h2 class="sec-title">Broadcast, Docs &amp; Commercial</h2>
-            <p class="sec-sub">MAN TV News (Australia) &bull; Documentary Filmmaking &bull; Music Videos</p>
+            <p class="sec-sub">MAN TV News (Australia) &bull; Plastic Tide Documentary &bull; Music Videos</p>
           </div>
-          <div class="filter-tabs" data-filter-group="master" role="group" aria-label="Filter master edits">
+          <div class="filter-tabs" data-filter-group="master" role="group" aria-label="Filter selected works">
             <button class="filter-tab active" data-filter="all">All Edits</button>
             <button class="filter-tab" data-filter="broadcast-doc">Broadcast &amp; Documentary</button>
             <button class="filter-tab" data-filter="commercial-mv">Commercial &amp; Music Videos</button>
@@ -197,7 +139,7 @@
           <!-- MAN TV News 2 -->
           <article class="edit-card reveal" data-card-group="master" data-category="broadcast-doc">
             <div class="media-16x9">
-              <iframe src="https://www.youtube.com/embed/pTdCGw_AwYA?si=CTgf1Cx2MvJc-Yvq" title="MAN TV News Australia — Broadcast News Edit" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+              <iframe src="https://www.youtube.com/embed/pTdCGw_AwYA?si=CTgf1Cx2MvJc-Yvq" title="MAN TV News Australia — Broadcast News Bulletin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
             </div>
             <div class="card-meta">
               <div class="card-badges">
@@ -216,21 +158,21 @@
             </div>
             <div class="card-meta">
               <div class="card-badges">
-                <span class="aspect-pill amber">16:9 MUSIC VIDEO</span>
-                <span class="tc-chip">4K // RHYTHMIC CUT</span>
+                <span class="aspect-pill amber">4K MASTER</span>
+                <span class="tc-chip">16:9 MUSIC VIDEO</span>
               </div>
               <h3 class="card-title">Music Video | Assistant Editor</h3>
-              <p class="card-client">Aerial View Pvt Ltd</p>
+              <p class="card-client">Aerial View Pvt. Ltd</p>
             </div>
           </article>
 
-          <!-- Plastic Tide Documentary Feature -->
+          <!-- Plastic Tide Documentary -->
           <article class="edit-card reveal" data-card-group="master" data-category="broadcast-doc">
             <div class="doc-poster">
               <div class="doc-poster-sub">Environmental Documentary Film</div>
               <div class="doc-poster-title">Plastic Tide</div>
-              <p style="font-size:13px;color:var(--muted);max-width:440px;margin-top:6px;">
-                Narrative documentary filmmaking exploring coastal pollution, human impact, and visual storytelling crafted with cinematic color grading and atmospheric sound design.
+              <p style="font-size:13px;color:var(--muted);max-width:460px;margin-top:6px;">
+                Documentary filmmaking exploring coastal plastic pollution and human stories — shaped through narrative editing, atmospheric sound design, and cinema-grade color work.
               </p>
             </div>
             <div class="card-meta">
@@ -239,216 +181,126 @@
                 <span class="tc-chip">DIRECTOR &amp; EDITOR</span>
               </div>
               <h3 class="card-title">Plastic Tide &mdash; Documentary</h3>
-              <p class="card-client">Film &amp; Television Production &bull; UoVT</p>
+              <p class="card-client">B.Tech (Hons) Film &amp; TV Production &bull; UoVT</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- [02] SOCIAL MEDIA REELS & SHORT-FORM EDITS -->
+    <!-- [03] SOCIAL MEDIA REELS -->
     <section id="reels" class="section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="sec-tag"><span class="idx">[02]</span> Vertical Timeline</div>
+            <div class="sec-tag"><span class="idx">[03]</span> Vertical Cuts</div>
             <h2 class="sec-title">Social Media Reels</h2>
-            <p class="sec-sub">High-Retention 9:16 Commercials &bull; Brand Campaigns &bull; Agency Edits</p>
+            <p class="sec-sub">High-Retention 9:16 Commercials &bull; Luxury Hospitality &bull; Brand Campaigns</p>
           </div>
           <div class="filter-tabs" data-filter-group="reels" role="group" aria-label="Filter social media reels by agency">
             <button class="filter-tab active" data-filter="all">All Reels (15)</button>
-            <button class="filter-tab" data-filter="aerial">Aerial View Pvt Ltd (8)</button>
-            <button class="filter-tab" data-filter="cgshift">CG Shift Pvt Ltd (7)</button>
+            <button class="filter-tab" data-filter="aerial">Aerial View (8)</button>
+            <button class="filter-tab" data-filter="cgshift">CG Shift (7)</button>
           </div>
         </div>
 
         <div class="grid-3">
-          <!-- 1 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="cgshift">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1278833106551021%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #01</span></div>
-              <p class="card-client">CG Shift Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1278833106551021%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #01</span></div><p class="card-client">CG Shift Pvt. Ltd</p></div>
           </article>
 
-          <!-- 2 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="aerial">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1432656531678528%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #02</span></div>
-              <p class="card-client">Aerial View Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1432656531678528%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #02</span></div><p class="card-client">Aerial View Pvt. Ltd</p></div>
           </article>
 
-          <!-- 3 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="aerial">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FITCRatnadipaColombo%2Fvideos%2F877953124585872%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill amber">BRAND FILM</span><span class="tc-chip">ITC RATNADIPA</span></div>
-              <p class="card-client">Aerial View Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2FITCRatnadipaColombo%2Fvideos%2F877953124585872%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill amber">4K MASTER</span><span class="tc-chip">ITC RATNADIPA</span></div><p class="card-client">Aerial View Pvt. Ltd</p></div>
           </article>
 
-          <!-- 4 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="aerial">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1471104968362714%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #04</span></div>
-              <p class="card-client">Aerial View Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1471104968362714%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #04</span></div><p class="card-client">Aerial View Pvt. Ltd</p></div>
           </article>
 
-          <!-- 5 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="aerial">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F906221308662111%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #05</span></div>
-              <p class="card-client">Aerial View Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F906221308662111%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #05</span></div><p class="card-client">Aerial View Pvt. Ltd</p></div>
           </article>
 
-          <!-- 6 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="aerial">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F968763422585618%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #06</span></div>
-              <p class="card-client">Aerial View Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F968763422585618%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #06</span></div><p class="card-client">Aerial View Pvt. Ltd</p></div>
           </article>
 
-          <!-- 7 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="aerial">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1938525810097370%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #07</span></div>
-              <p class="card-client">Aerial View Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1938525810097370%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #07</span></div><p class="card-client">Aerial View Pvt. Ltd</p></div>
           </article>
 
-          <!-- 8 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="aerial">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1576697746848558%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #08</span></div>
-              <p class="card-client">Aerial View Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1576697746848558%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #08</span></div><p class="card-client">Aerial View Pvt. Ltd</p></div>
           </article>
 
-          <!-- 9 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="aerial">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1439051397847588%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #09</span></div>
-              <p class="card-client">Aerial View Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fweb.facebook.com%2Freel%2F1439051397847588%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill cyan">9:16 REEL</span><span class="tc-chip">REEL #09</span></div><p class="card-client">Aerial View Pvt. Ltd</p></div>
           </article>
 
-          <!-- 10 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="cgshift">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1534385754225189%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #10</span></div>
-              <p class="card-client">CG Shift Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1534385754225189%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #10</span></div><p class="card-client">CG Shift Pvt. Ltd</p></div>
           </article>
 
-          <!-- 11 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="cgshift">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1741295846527588%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #11</span></div>
-              <p class="card-client">CG Shift Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1741295846527588%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #11</span></div><p class="card-client">CG Shift Pvt. Ltd</p></div>
           </article>
 
-          <!-- 12 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="cgshift">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F601086662599565%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #12</span></div>
-              <p class="card-client">CG Shift Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F601086662599565%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #12</span></div><p class="card-client">CG Shift Pvt. Ltd</p></div>
           </article>
 
-          <!-- 13 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="cgshift">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F843075857999004%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #13</span></div>
-              <p class="card-client">CG Shift Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F843075857999004%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #13</span></div><p class="card-client">CG Shift Pvt. Ltd</p></div>
           </article>
 
-          <!-- 14 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="cgshift">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F525751156848441%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #14</span></div>
-              <p class="card-client">CG Shift Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F525751156848441%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #14</span></div><p class="card-client">CG Shift Pvt. Ltd</p></div>
           </article>
 
-          <!-- 15 -->
           <article class="edit-card reveal" data-card-group="reels" data-category="cgshift">
-            <div class="media-9x16">
-              <iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1582046536082359%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-            </div>
-            <div class="card-meta">
-              <div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #15</span></div>
-              <p class="card-client">CG Shift Pvt Ltd</p>
-            </div>
+            <div class="media-9x16"><iframe src="https://www.facebook.com/plugins/video.php?href=https%3A%2F%2Fwww.facebook.com%2Freel%2F1582046536082359%2F&show_text=false&t=0" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe></div>
+            <div class="card-meta"><div class="card-badges"><span class="aspect-pill">9:16 REEL</span><span class="tc-chip">REEL #15</span></div><p class="card-client">CG Shift Pvt. Ltd</p></div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- [03] POST-PRODUCTION WORKFLOW ("THE CUT") -->
+    <!-- [04] POST-PRODUCTION WORKFLOW ("THE CUT") -->
     <section id="workflow" class="section">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <div class="sec-tag"><span class="idx">[03]</span> Post-Production Pipeline</div>
+            <div class="sec-tag"><span class="idx">[04]</span> Post-Production Pipeline</div>
             <h2 class="sec-title">The Cut &mdash; Workflow</h2>
-            <p class="sec-sub">01 Ingest &amp; Sync &rarr; 02 Cut, Pacing &amp; Sound Design &rarr; 03 Color Grade &amp; Master</p>
+            <p class="sec-sub">01 Ingest &amp; Assembly &rarr; 02 Rhythm, Pacing &amp; Sound Design &rarr; 03 Color Grade &amp; Master</p>
           </div>
         </div>
 
         <div class="nle-sequence reveal">
           <div class="seq-ruler">
             <span>00:00:00:00</span>
-            <span>00:01:00:00</span>
-            <span>00:02:00:00</span>
-            <span>00:03:00:00</span>
-            <span>00:04:00:00</span>
+            <span>00:00:02:00</span>
+            <span>00:00:04:00</span>
+            <span>00:00:06:00</span>
+            <span>00:00:08:00</span>
           </div>
           <div class="seq-tracks">
             <div class="seq-track-row">
@@ -456,10 +308,10 @@
               <div class="track-lane">
                 <div class="clip-block step-1">
                   <div class="clip-top">
-                    <h3 class="clip-title">01. Ingest &amp; Sync</h3>
+                    <h3 class="clip-title">01. Ingest &amp; Assembly</h3>
                     <span class="keyframe-diamond" title="Keyframe"></span>
                   </div>
-                  <p class="clip-desc">Secure media transfer via Google Drive, multi-cam audio/timecode sync, proxy workflow setup, and structured selects bins for zero-friction editing.</p>
+                  <p class="clip-desc">Structured media ingest via Google Drive, multi-cam audio/timecode sync, proxy generation, selects pulls, and rough story assembly.</p>
                 </div>
               </div>
             </div>
@@ -469,10 +321,10 @@
               <div class="track-lane">
                 <div class="clip-block step-2">
                   <div class="clip-top">
-                    <h3 class="clip-title">02. Cut, Pacing &amp; Sound Design</h3>
+                    <h3 class="clip-title">02. Rhythm, Pacing &amp; Sound Design</h3>
                     <span class="keyframe-diamond" title="Keyframe"></span>
                   </div>
-                  <p class="clip-desc">Story-driven assembly in Premiere Pro — rhythmic J/L cuts, broadcast pacing, clean dialogue leveling, risers, foley, and immersive sound design.</p>
+                  <p class="clip-desc">Precision cutting in Premiere Pro — tight J/L transitions, broadcast pacing, clean dialogue leveling, foley, risers, and immersive sound mixing.</p>
                 </div>
               </div>
             </div>
@@ -485,7 +337,7 @@
                     <h3 class="clip-title">03. Color Grade &amp; Master</h3>
                     <span class="keyframe-diamond" title="Keyframe"></span>
                   </div>
-                  <p class="clip-desc">Cinematic Rec.709 color grading and look development in DaVinci Resolve, followed by crisp 4K broadcast and 9:16 social master exports.</p>
+                  <p class="clip-desc">Rec.709 cinema color grading and shot matching in DaVinci Resolve, delivered in 4K broadcast and 9:16 social-ready masters.</p>
                 </div>
               </div>
             </div>
@@ -493,46 +345,24 @@
         </div>
       </div>
     </section>
-
-    <!-- [04] ABOUT PREVIEW & CONTACT -->
-    <section id="contact" class="section">
-      <div class="container">
-        <div class="profile-card reveal">
-          <div class="portrait-box">
-            <iframe src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fphoto.php%3Ffbid%3D1245674760444450%26set%3Da.111728233839114%26type%3D3&show_text=false&width=320" scrolling="no" allowfullscreen allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" loading="lazy"></iframe>
-          </div>
-          <div>
-            <div class="sec-tag"><span class="idx">[04]</span> Lead Editor</div>
-            <h2 class="sec-title" style="margin-bottom:8px;">Prasanna <span style="color:var(--red);">Jayathilaka</span></h2>
-            <p class="sec-sub" style="margin-top:0;margin-bottom:18px;">Broadcast News Editor &bull; Colorist &bull; Documentary Filmmaker</p>
-            <p style="font-size:14.5px;color:var(--muted);line-height:1.8;">
-              Undergraduate in Film &amp; Television Production Technology (UoVT) with 2+ years of commercial, agency, and broadcast post-production experience — including <strong>MAN TV News (Australia)</strong>, <strong>Aerial View Pvt Ltd</strong>, <strong>CG Shift Pvt Ltd</strong>, and documentary directing on <em>Plastic Tide</em>.
-            </p>
-            <div class="tag-row">
-              <span class="tag-chip"><i class="fa-solid fa-scissors"></i> Premiere Pro</span>
-              <span class="tag-chip"><i class="fa-solid fa-palette"></i> DaVinci Resolve</span>
-              <span class="tag-chip"><i class="fa-solid fa-sliders"></i> Sound Design</span>
-              <span class="tag-chip"><i class="fa-solid fa-film"></i> Documentary</span>
-            </div>
-            <div class="hero-actions" style="margin-bottom:0;">
-              <a class="btn-primary" href="https://wa.me/94763731217" target="_blank" rel="noopener">
-                <i class="fa-brands fa-whatsapp"></i> Start a Project
-              </a>
-              <a class="btn-secondary" href="about.html">
-                <i class="fa-regular fa-user"></i> Full Editor Profile
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer class="site-footer">
+  <!-- [05] FOOTER & CONTACT (scroll sequence ends precisely at the bottom edge of this footer) -->
+  <footer id="contact" class="site-footer">
     <div class="container">
-      <a class="footer-email" href="mailto:prasannasandaruwan999@gmail.com">
-        <i class="fa-regular fa-envelope"></i> prasannasandaruwan999@gmail.com
-      </a>
+      <div class="sec-tag" style="justify-content:center;"><span class="idx">[05]</span> Ready to Cut</div>
+      <h2 class="footer-title">Let's Edit Your Next <span style="color:var(--red);">Project</span></h2>
+      <div class="footer-actions">
+        <a class="btn-primary" href="https://wa.me/94763731217" target="_blank" rel="noopener">
+          <i class="fa-brands fa-whatsapp"></i> WhatsApp +94 76 373 1217
+        </a>
+        <a class="btn-secondary" href="mailto:prasannasandaruwan999@gmail.com">
+          <i class="fa-regular fa-envelope"></i> prasannasandaruwan999@gmail.com
+        </a>
+        <a class="btn-secondary" href="about.html">
+          <i class="fa-regular fa-user"></i> Full About Me
+        </a>
+      </div>
       <div class="social-row">
         <a class="social-btn" href="https://www.youtube.com/@MPS_Animation" target="_blank" rel="noopener" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
         <a class="social-btn" href="https://www.instagram.com/prasanna_sandaruwan1/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
@@ -541,7 +371,7 @@
         <a class="social-btn" href="https://web.facebook.com/MPS.Jayathilaka.1" target="_blank" rel="noopener" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
         <a class="social-btn" href="https://wa.me/94763731217" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
       </div>
-      <p class="footer-copy">&copy; 2026 MPS Jayathilaka &bull; Broadcast &amp; Commercial Video Editor &bull; Sri Lanka</p>
+      <p class="footer-copy">&copy; 2026 MPS Jayathilaka &bull; Video Editor, Documentary Filmmaker &amp; Colorist &bull; Sri Lanka</p>
     </div>
   </footer>
 
@@ -552,13 +382,14 @@
         <div class="dock-tc">
           <span class="rec-dot" style="width:6px;height:6px;"></span>
           <span id="scroll-tc">00:00:00:00</span>
-          <span class="hide-sm" style="color:var(--dim);">// TIMELINE SCRUBBER</span>
+          <span class="hide-sm" style="color:var(--dim);">// 144F TIMELINE</span>
         </div>
         <div class="dock-markers">
-          <button class="marker-btn active" data-target="broadcast"><span class="marker-dot"></span>[01] BROADCAST &amp; DOCS</button>
-          <button class="marker-btn" data-target="reels"><span class="marker-dot"></span>[02] SOCIAL REELS</button>
-          <button class="marker-btn" data-target="workflow"><span class="marker-dot"></span>[03] WORKFLOW</button>
-          <button class="marker-btn" data-target="contact"><span class="marker-dot"></span>[04] CONTACT</button>
+          <button class="marker-btn active" data-target="viewport"><span class="marker-dot"></span>[01] VIEWPORT</button>
+          <button class="marker-btn" data-target="broadcast"><span class="marker-dot"></span>[02] BROADCAST &amp; DOCS</button>
+          <button class="marker-btn" data-target="reels"><span class="marker-dot"></span>[03] SOCIAL REELS</button>
+          <button class="marker-btn" data-target="workflow"><span class="marker-dot"></span>[04] WORKFLOW</button>
+          <button class="marker-btn" data-target="contact"><span class="marker-dot"></span>[05] CONTACT</button>
         </div>
       </div>
       <div class="timeline-track" id="nle-track" title="Click anywhere to scrub timeline">

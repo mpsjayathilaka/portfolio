@@ -1,13 +1,12 @@
-# MPS Jayathilaka — Broadcast & Commercial Video Editor Portfolio
+# MPS Jayathilaka — Video Editor, Documentary Filmmaker & Colorist
 
-An NLE Studio / Timeline-inspired portfolio website for **Prasanna Jayathilaka (MPS Jayathilaka)** — Broadcast News Video Editor (**MAN TV News - Australia**), Commercial &amp; Social Media Reels Editor, Colorist, and Documentary Filmmaker (*Plastic Tide*).
+A full-screen scroll-scrubbed cinema portfolio website for **Prasanna Jayathilaka (MPS Jayathilaka)** — Broadcast News Video Editor (**MAN TV News - Australia**), Documentary Filmmaker (*Plastic Tide*), Commercial & Social Media Reels Editor, and Colorist.
 
 ## Live Site
 - **Portfolio:** https://mpsjayathilaka.github.io/portfolio/
 - **About Me:** https://mpsjayathilaka.github.io/portfolio/about.html
 
-## Highlights
-- **Active NLE Program Monitor Hero** with live SMPTE timecode (`requestAnimationFrame`), REC indicator, safe-margin corner crop marks, Premiere Pro &amp; DaVinci Resolve badges, and live VU audio meters.
-- **Sticky Bottom NLE Timeline Scrubber** with waveform bars, moving playhead synced to page scroll, click-to-scrub navigation, and clickable chapter markers.
-- **Categorized Portfolio Showcase** covering Broadcast News (MAN TV News Australia), Documentary (*Plastic Tide*), Music Videos (Aerial View Pvt Ltd), and 15 filterable Social Media Reels (Aerial View Pvt Ltd &amp; CG Shift Pvt Ltd).
-- **3-Track NLE Workflow Sequence ("The Cut"):** `01 Ingest & Sync` → `02 Cut, Pacing & Sound Design` → `03 Color Grade & Master`.
+## Technical Highlights
+- **144-Frame Scroll-Scrubbed HTML5 `<canvas>` Engine:** Preloads `frames/frame_0001.jpg` through `frames/frame_0144.jpg` (`1920x1080`) with a timecode-style `0% -> 100%` preloader, `object-fit: cover` rendering, and exact scroll calibration finishing on `frame_0144.jpg` right at the footer edge.
+- **Sticky Interactive NLE Timeline Scrubber:** Real-time playhead synced to page scroll, waveform bars, click-to-scrub support, and clickable chapter markers (`[01] VIEWPORT` through `[05] CONTACT`).
+- **100% Video Editing Showcase:** Broadcast News (MAN TV News Australia), Documentary (*Plastic Tide*), Music Video (Aerial View Pvt. Ltd), and 15 filterable Social Media Reels (Aerial View Pvt. Ltd & CG Shift Pvt. Ltd).

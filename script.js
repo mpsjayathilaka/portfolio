@@ -23,12 +23,12 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Live SMPTE Timecode in Hero Program Monitor (rAF, 60fps smooth)
+  // 3. Live SMPTE Timecode in Hero Program Monitor (rAF 60fps)
   const tcEl = document.getElementById('live-tc');
+  const pad = (n) => String(n).padStart(2, '0');
   if (tcEl) {
     const start = performance.now();
     const baseSeconds = 14;
-    const pad = (n) => String(n).padStart(2, '0');
     const tickTC = (now) => {
       const elapsed = (now - start) / 1000 + baseSeconds;
       const hrs = Math.floor(elapsed / 3600) % 24;
@@ -41,12 +41,121 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(tickTC);
   }
 
-  // 4. Generate Waveform Bars for Sticky Bottom NLE Timeline
+  // 4. Full-Screen Scroll-Scrubbed HTML5 Canvas Engine (144 frames)
+  const canvas = document.getElementById('bg-canvas');
+  if (canvas) {
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const TOTAL_FRAMES = 144;
+    const frames = new Array(TOTAL_FRAMES);
+    let loadedCount = 0;
+    let currentFrame = 0;
+    let targetFrame = 0;
+    let lastDrawn = -1;
+
+    const preloader = document.getElementById('preloader');
+    const loaderPct = document.getElementById('loader-pct');
+    const loaderFill = document.getElementById('loader-bar-fill');
+    const loaderFrames = document.getElementById('loader-frames');
+
+    const framePath = (idx) => `frames/frame_${String(idx + 1).padStart(4, '0')}.jpg`;
+
+    const resizeCanvas = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      lastDrawn = -1;
+      drawFrame(Math.round(currentFrame));
+    };
+
+    // Exact object-fit: cover math — zero stretching on any aspect ratio
+    const drawFrame = (index) => {
+      const idx = Math.min(TOTAL_FRAMES - 1, Math.max(0, index));
+      const img = frames[idx];
+      if (!img || !img.complete || img.naturalWidth === 0) return;
+      if (idx === lastDrawn) return;
+
+      const cw = canvas.width;
+      const ch = canvas.height;
+      const iw = img.naturalWidth;
+      const ih = img.naturalHeight;
+
+      const scale = Math.max(cw / iw, ch / ih);
+      const dw = iw * scale;
+      const dh = ih * scale;
+      const dx = (cw - dw) * 0.5;
+      const dy = (ch - dh) * 0.5;
+
+      ctx.drawImage(img, dx, dy, dw, dh);
+      lastDrawn = idx;
+    };
+
+    const dismissPreloader = () => {
+      if (preloader && !preloader.classList.contains('done')) {
+        preloader.classList.add('done');
+      }
+    };
+
+    // Preload all 144 frames cleanly with progress indicator
+    const onFrameSettled = () => {
+      loadedCount++;
+      const pct = Math.round((loadedCount / TOTAL_FRAMES) * 100);
+      if (loaderPct) loaderPct.textContent = `${pct}%`;
+      if (loaderFill) loaderFill.style.width = `${pct}%`;
+      if (loaderFrames) loaderFrames.textContent = `FRAME ${String(loadedCount).padStart(3, '0')} / ${TOTAL_FRAMES}`;
+
+      if (loadedCount === 1) {
+        drawFrame(0);
+      }
+      if (loadedCount >= TOTAL_FRAMES) {
+        drawFrame(Math.round(targetFrame));
+        setTimeout(dismissPreloader, 180);
+      }
+    };
+
+    for (let i = 0; i < TOTAL_FRAMES; i++) {
+      const img = new Image();
+      img.decoding = 'async';
+      img.onload = onFrameSettled;
+      img.onerror = onFrameSettled;
+      img.src = framePath(i);
+      frames[i] = img;
+    }
+
+    // Safety fallback so slow connections never trap the user on the preloader
+    setTimeout(dismissPreloader, 4500);
+
+    // Exact scroll-to-frame mapping: ends on frame_0144.jpg precisely at footer bottom
+    const computeTargetFrame = () => {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+      targetFrame = progress * (TOTAL_FRAMES - 1);
+    };
+
+    window.addEventListener('resize', resizeCanvas, { passive: true });
+    window.addEventListener('scroll', computeTargetFrame, { passive: true });
+    resizeCanvas();
+    computeTargetFrame();
+
+    // Smooth rAF scrub loop
+    const renderLoop = () => {
+      currentFrame += (targetFrame - currentFrame) * 0.18;
+      if (Math.abs(targetFrame - currentFrame) < 0.05) {
+        currentFrame = targetFrame;
+      }
+      const rounded = Math.round(currentFrame);
+      if (rounded !== lastDrawn) {
+        drawFrame(rounded);
+      }
+      requestAnimationFrame(renderLoop);
+    };
+    requestAnimationFrame(renderLoop);
+  }
+
+  // 5. Generate Waveform Bars for Sticky Bottom NLE Timeline
   const waveformEl = document.getElementById('timeline-waveform');
   if (waveformEl) {
-    const barCount = 96;
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < barCount; i++) {
+    for (let i = 0; i < 96; i++) {
       const bar = document.createElement('span');
       bar.className = 'wf-bar';
       const h = 22 + Math.round(Math.abs(Math.sin(i * 0.42) * Math.cos(i * 0.17)) * 72);
@@ -56,62 +165,54 @@ document.addEventListener('DOMContentLoaded', () => {
     waveformEl.appendChild(frag);
   }
 
-  // 5. Interactive Sticky Bottom NLE Timeline Playhead & Scrubbing
+  // 6. Sticky NLE Timeline Playhead & Chapter Markers
   const playhead = document.getElementById('nle-playhead');
   const fill = document.getElementById('nle-fill');
   const scrollTc = document.getElementById('scroll-tc');
   const track = document.getElementById('nle-track');
   const markerBtns = document.querySelectorAll('.marker-btn');
 
-  let ticking = false;
-  const pad = (n) => String(n).padStart(2, '0');
-
+  let tlTicking = false;
   const updateTimeline = () => {
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const progress = docHeight > 0 ? Math.min(1, Math.max(0, window.scrollY / docHeight)) : 0;
+    const docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const progress = Math.min(1, Math.max(0, window.scrollY / docHeight));
     const pct = (progress * 100).toFixed(2);
 
     if (playhead) playhead.style.left = `${pct}%`;
     if (fill) fill.style.width = `${pct}%`;
 
     if (scrollTc) {
-      // Map page scroll to a 00:04:00:00 timeline duration
-      const totalSec = progress * 240;
-      const mins = Math.floor(totalSec / 60);
-      const secs = Math.floor(totalSec % 60);
-      const frames = Math.floor((totalSec % 1) * 24);
-      scrollTc.textContent = `00:${pad(mins)}:${pad(secs)}:${pad(frames)}`;
+      // Exact 8-second sequence timecode (00:00:00:00 -> 00:00:07:23)
+      const totalSec = progress * 8;
+      const secs = Math.min(7, Math.floor(totalSec));
+      const frames = Math.min(23, Math.floor((totalSec % 1) * 24));
+      scrollTc.textContent = `00:00:${pad(secs)}:${pad(frames)}`;
     }
 
-    // Highlight active chapter marker
     let currentId = '';
     markerBtns.forEach((btn) => {
-      const targetId = btn.dataset.target;
-      const sec = targetId ? document.getElementById(targetId) : null;
-      if (sec) {
-        const rect = sec.getBoundingClientRect();
-        if (rect.top <= window.innerHeight * 0.45) {
-          currentId = targetId;
-        }
+      const id = btn.dataset.target;
+      const sec = id ? document.getElementById(id) : null;
+      if (sec && sec.getBoundingClientRect().top <= window.innerHeight * 0.45) {
+        currentId = id;
       }
     });
     markerBtns.forEach((btn) => {
       btn.classList.toggle('active', btn.dataset.target === currentId);
     });
 
-    ticking = false;
+    tlTicking = false;
   };
 
   window.addEventListener('scroll', () => {
-    if (!ticking) {
+    if (!tlTicking) {
       requestAnimationFrame(updateTimeline);
-      ticking = true;
+      tlTicking = true;
     }
   }, { passive: true });
 
   updateTimeline();
 
-  // Click on timeline track to scrub to position
   if (track) {
     track.addEventListener('click', (e) => {
       const rect = track.getBoundingClientRect();
@@ -121,17 +222,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // Click chapter markers to jump smoothly
   markerBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const target = document.getElementById(btn.dataset.target);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
   });
 
-  // 6. Categorized Filter Tabs (supports multiple independent filter groups)
+  // 7. Categorized Filter Tabs
   document.querySelectorAll('[data-filter-group]').forEach((group) => {
     const groupName = group.dataset.filterGroup;
     const tabs = group.querySelectorAll('.filter-tab');
@@ -157,7 +255,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 7. Scroll Reveal (IntersectionObserver)
+  // 8. Scroll Reveal
   const reveals = document.querySelectorAll('.reveal');
   if ('IntersectionObserver' in window && reveals.length) {
     const obs = new IntersectionObserver((entries) => {

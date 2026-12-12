@@ -1,13 +1,13 @@
-# MPS Jayathilaka — Luxury Minimal Portfolio
+# MPS Jayathilaka — Broadcast & Commercial Video Editor Portfolio
 
-A luxury minimalist portfolio website for **Prasanna Jayathilaka (MPS Jayathilaka)** — Cinematic Video Editor, Colorist, and 2D Animator.
+An NLE Studio / Timeline-inspired portfolio website for **Prasanna Jayathilaka (MPS Jayathilaka)** — Broadcast News Video Editor (**MAN TV News - Australia**), Commercial &amp; Social Media Reels Editor, Colorist, and Documentary Filmmaker (*Plastic Tide*).
 
-## Pages
-- `index.html` — Home showcase (Hero, Professional Works, Filterable Short Form Edits, 2D Animation, Creative Process, About Preview, Footer)
-- `about.html` — Full About Me page (Bio, Experience & Production Credits, Education & Qualifications, Core Skills, Academic Reference)
+## Live Site
+- **Portfolio:** https://mpsjayathilaka.github.io/portfolio/
+- **About Me:** https://mpsjayathilaka.github.io/portfolio/about.html
 
-## Deploying to GitHub Pages
-1. Push this repository to GitHub (e.g., `mps-jayathilaka-portfolio`).
-2. Go to **Repository Settings → Pages**.
-3. Under **Build and deployment**, choose **Deploy from a branch** → select `main` and `/ (root)` → click **Save**.
-4. Your site will be live at `https://<your-github-username>.github.io/mps-jayathilaka-portfolio/`.
+## Highlights
+- **Active NLE Program Monitor Hero** with live SMPTE timecode (`requestAnimationFrame`), REC indicator, safe-margin corner crop marks, Premiere Pro &amp; DaVinci Resolve badges, and live VU audio meters.
+- **Sticky Bottom NLE Timeline Scrubber** with waveform bars, moving playhead synced to page scroll, click-to-scrub navigation, and clickable chapter markers.
+- **Categorized Portfolio Showcase** covering Broadcast News (MAN TV News Australia), Documentary (*Plastic Tide*), Music Videos (Aerial View Pvt Ltd), and 15 filterable Social Media Reels (Aerial View Pvt Ltd &amp; CG Shift Pvt Ltd).
+- **3-Track NLE Workflow Sequence ("The Cut"):** `01 Ingest & Sync` → `02 Cut, Pacing & Sound Design` → `03 Color Grade & Master`.
